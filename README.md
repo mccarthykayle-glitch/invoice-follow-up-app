@@ -2,7 +2,9 @@
 
 A free app that helps small businesses follow up unpaid invoices and unanswered quotes. It shows who to remind today and writes the email. You press send yourself.
 
-## Use it
+**[Open the app](https://mccarthykayle-glitch.github.io/invoice-follow-up-app/)**
+
+## Or download it
 
 1. Download `index.html`.
 2. Open it in a browser on a computer. There is nothing to install, and it works offline.
