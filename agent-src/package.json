@@ -1,0 +1,10 @@
+{
+  "name": "invoice-follow-up-agent",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild claude.js --bundle --format=esm --platform=browser --target=chrome116 --legal-comments=eof --outfile=../extension/claude.js --external:./core.js",
+    "test": "node test.mjs"
+  },
+  "devDependencies": { "@anthropic-ai/sdk": "1.25.0", "esbuild": "0.28.2" }
+}
