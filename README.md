@@ -20,9 +20,9 @@ The same rules as a browser extension. The agent sits beside your tabs, finds wh
 
 **Install it**
 
-1. Download `invoice-follow-up-agent.zip` from the [latest release](https://github.com/mccarthykayle-glitch/invoice-follow-up-app/releases/latest) and unzip it. Keep the folder, because the browser runs the agent from it.
+1. [Download the ZIP file](https://github.com/mccarthykayle-glitch/invoice-follow-up-app/archive/refs/heads/main.zip) and unzip it. Keep the folder, because the browser runs the agent from it.
 2. Open `edge://extensions` in Edge or `chrome://extensions` in Chrome, and turn on **Developer mode**.
-3. Click **Load unpacked** and choose the unzipped folder.
+3. Click **Load unpacked** and choose the folder named `extension` inside the unzipped folder.
 4. Click the extensions (puzzle) button, then **Invoice follow-up agent**.
 
 It needs Edge or Chrome 116 or later on a computer. It does not update itself: to update, replace the files in the folder and click the reload arrow on the extensions page.
