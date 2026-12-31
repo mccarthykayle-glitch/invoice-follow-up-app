@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Invoice follow-up agent",
+  "version": "1.0.0",
+  "description": "Finds the unpaid invoices and unanswered quotes to follow up today, writes each reminder and queues it for you to check and send.",
+  "minimum_chrome_version": "116",
+  "action": { "default_title": "Open the invoice follow-up agent" },
+  "side_panel": { "default_path": "panel.html" },
+  "options_ui": { "page": "panel.html", "open_in_tab": true },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "permissions": ["storage", "alarms", "sidePanel"],
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://api.anthropic.com; form-action 'none'; base-uri 'none'"
+  }
+}

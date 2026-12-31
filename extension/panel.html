@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!-- Copyright (c) 2026 Kayle McCarthy. All rights reserved. See LICENSE.md. -->
+<html lang="en"><head><meta charset="utf-8">
+<title>Invoice follow-up agent</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="panel.css">
+<script type="module" src="panel.js"></script></head><body>
+<header><h1>Invoice follow-up agent</h1><p id="sub"></p>
+<nav aria-label="Sections"><button data-tab="queue">Queue</button><button data-tab="items">Invoices</button><button data-tab="settings">Settings</button></nav></header>
+
+<main>
+<div class="note" id="sample" hidden><p>These customers are made up, so you can try everything first.</p><button id="begin">Clear them and add my own</button></div>
+
+<section id="queue"><h2 id="count"></h2>
+<div class="agent" id="agent"><label>Tell Claude how to write them <span class="sub">(optional)</span><textarea id="wishes" maxlength="500" rows="2" placeholder="Keep them short and friendly"></textarea></label>
+<div class="acts"><button class="go" id="run">Write with Claude</button><button id="stop" hidden>Stop</button><button id="ask">Copy for Claude chat</button></div>
+<p class="sub" id="how"></p><p id="step" role="status"></p></div>
+<div id="cards"></div></section>
+
+<section id="items" hidden><div class="acts top"><h2>Invoices and quotes</h2><button class="go" id="add">Add</button></div><div id="list"></div></section>
+
+<section id="settings" hidden><h2>Settings</h2>
+<form id="bf" novalidate>
+<label>Business name<input id="b-name" maxlength="80" autocomplete="organization"></label>
+<label>Postal address<input id="b-address" maxlength="200" autocomplete="off"><span class="sub">Goes at the bottom of quote emails. Quotes are not followed up without it.</span></label>
+<label>Currency<select id="b-cur"><option value="$">US dollars ($)</option><option value="R">Rand (R)</option><option value="£">Pounds (£)</option><option value="€">Euros (€)</option></select></label>
+<label>Open emails in<select id="b-mail"><option value="gmail">Gmail</option><option value="outlook">Outlook for work or school</option><option value="outlook-personal">Outlook.com</option><option value="other">The email app on this computer</option></select></label>
+<p class="err" id="be" role="alert"></p><button class="go">Save details</button></form>
+
+<h3>Claude <span class="sub">(optional)</span></h3>
+<p>The agent works without Claude. To have Claude write each email inside this panel, add an API key from the <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener noreferrer">Claude Console</a>. Claude charges you for that use, and a Claude Pro plan does not cover it. With a Pro plan, use "Copy for Claude chat" instead.</p>
+<form id="kf" novalidate>
+<label>API key<input id="k-key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-..."></label>
+<label>Model<select id="k-model"></select></label>
+<label class="check"><input type="checkbox" id="k-keep">Remember the key on this computer. Leave this off on a shared computer.</label>
+<p class="sub">When you press "Write with Claude", these go to Anthropic: your business name, and each due customer's company, first name, job, amount, payment link and your notes. Email addresses stay here.</p>
+<p class="err" id="ke" role="alert"></p><div class="acts"><button class="go">Save key</button><button type="button" id="forget">Remove key</button></div></form>
+
+<h3>Backup</h3>
+<p>Backups also work with the free Invoice follow-up web app. They hold customer details, so keep them private. Your API key is never included.</p>
+<div class="acts"><button id="save">Download a backup</button><button id="wipe">Erase everything</button></div>
+<label>Restore from a backup file<input type="file" id="file" accept=".json,application/json"></label>
+<p class="sub">Your information is kept in this browser, on this device. Check your bank before you send a reminder, because the agent does not know when money arrives. © 2026 Kayle McCarthy. An independent app, not made or endorsed by Anthropic, Google or Microsoft.</p>
+</section>
+</main>
+
+<dialog id="edit" aria-labelledby="et"><h2 id="et"></h2><form id="ef" novalidate>
+<label>Type<select id="f-type"><option>Invoice</option><option>Quote</option></select></label>
+<label>Number<input id="f-number" maxlength="40" placeholder="INV-1001" autocomplete="off"></label>
+<label>Customer or company<input id="f-company" maxlength="80" autocomplete="off"></label>
+<label>Contact person<input id="f-contact" maxlength="80" autocomplete="off"></label>
+<label>Their email<input id="f-email" type="email" maxlength="120" autocomplete="off"></label>
+<label>What the work was<input id="f-job" maxlength="100" placeholder="boiler replacement" autocomplete="off"></label>
+<label>Amount<input id="f-amount" inputmode="decimal" placeholder="250.00" autocomplete="off"></label>
+<label><span id="dl"></span><input id="f-date" type="date"></label>
+<label id="pw">How they usually pay<select id="f-payer"><option value="Good">On time</option><option value="Average">A bit late</option><option value="Slow">Very late</option></select></label>
+<label>Payment link <span class="sub">(optional)</span><input id="f-link" maxlength="300" placeholder="https://" autocomplete="off"></label>
+<label>Private notes <span class="sub">(optional, helps Claude)</span><textarea id="f-notes" maxlength="300" rows="2" placeholder="Promised to pay on Friday"></textarea></label>
+<p class="err" id="ee" role="alert"></p><div class="acts"><button class="go">Save</button><button type="button" id="cancel">Cancel</button></div></form></dialog>
+<div id="msg" role="status"></div>
+</body></html>
